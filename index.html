@@ -2116,6 +2116,14 @@ function buildRingsFromZones(zones,meta){
   return zones.map(function(z,i){
     var isTerminal=z.maxMi==null;
     var mi=z.maxMi!=null?z.maxMi:tailMi;
+    // The open-ended last zone has no radius of its own, so it is drawn at
+    // tailMi. It must still sit OUTSIDE the zone before it: Local 135's Zone 3
+    // ends at 150 mi, past the 100 mi default, which drew Zone 4 inside Zone 3.
+    if(isTerminal){
+      var prevMax=0;
+      for(var j=0;j<i;j++)if(zones[j].maxMi!=null&&zones[j].maxMi>prevMax)prevMax=zones[j].maxMi;
+      if(mi<=prevMax)mi=prevMax+Math.max(30,Math.round(prevMax*0.2));
+    }
     var zonePart=z.label||'Zone '+(i+1);
     return{
       mi:mi,
