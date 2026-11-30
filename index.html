@@ -2402,6 +2402,10 @@ function drawDispatchRings(lid,name,lat,lng,ringLid){
   dispatchRingLid[name]=ringLid;
   var isA=inSubArea(ringLid,CUR_FIPS)&&!!(subAreaOf(ringLid)&&subAreaOf(ringLid).zones);
   var rings=getZoneRings(ringLid,isA);
+  // Local 16: the 20/40/60-mi bands are Nevada rates measured from Reno City
+  // Hall only (CBA §47). California pays by county, so Reno's bands must not
+  // be drawn around San Leandro (or any other origin).
+  if(String(ringLid)==='16'&&!/reno/i.test(name||''))rings=[];
   var MI=1609.34,lc=LOCALS[lid]?LOCALS[lid].color:'#fff';
   var lg=L.layerGroup();
   [].concat(rings).reverse().forEach(function(r,i,arr){

@@ -1,7 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "locals": {
     "7": {
+      "id": "7",
       "name": "Local 7",
       "color": "#3dd68c",
       "hallCity": "Tukwila, WA",
@@ -12,133 +13,291 @@
       "jurisdiction": "Western Washington: Chelan, Clallam, Douglas, Grays Harbor, Island, Jefferson, King, Kitsap, Kittitas, Lewis, Mason, Okanogan, Pacific, Pierce, San Juan, Skagit, Snohomish, Thurston, Whatcom, and Yakima counties.",
       "subsNote": "Residency free zone: resident 30+ days within 40 mi of jobsite. Port Townsend and Sequim: employer provides lodging (no travel pay).",
       "center": [
-        47.6,
-        -122.3
+        47.5,
+        -122
       ],
       "zoom": 7,
-      "dispatches": [
-        {
-          "name": "Seattle",
-          "lat": 47.6062,
-          "lng": -122.3321
-        },
-        {
-          "name": "Tacoma",
-          "lat": 47.2529,
-          "lng": -122.4443
-        }
-      ],
       "calcKind": "mileage",
-      "travelZones": [
-        {
-          "label": "Free Zone",
-          "miles": "0–20 mi beyond Seattle/Tacoma city limits",
-          "rate": "Free",
-          "note": ""
-        },
-        {
-          "label": "Mileage Zone",
-          "miles": "21–70 mi beyond city limits",
-          "rate": "IRS rate/mi",
-          "note": "$0.76/mi — current IRS rate (eff. 7/1/2026) · round-trip from free zone boundary · no mileage if company vehicle"
-        },
-        {
-          "label": "Per Diem Zone",
-          "miles": "71+ mi beyond city limits",
-          "rate": "$150/day",
-          "note": "All workers regardless of transport"
-        }
-      ],
-      "mileageCalc": {
-        "freeMaxMi": 20,
-        "mileageMaxMi": 70,
-        "mileageRate": 0.76,
-        "mileageMultiplier": 2,
-        "perDiemAmount": 150,
-        "freeLabel": "Free Zone",
-        "freeNote": "Within 20 mi of city limits",
-        "mileageLabel": "Mileage Zone",
-        "mileageNoteSuffix": "(round-trip from free zone edge)",
-        "perDiemLabel": "Per Diem Zone",
-        "perDiemNote": "$150/day — all workers regardless of transport"
-      },
+      "region": "Western Washington",
       "appendixA": {
-        "label": "Central WA — Chelan, Douglas, Kittitas, Okanogan & Yakima counties",
+        "label": "Appendix A — Central WA Work Preservation (Chelan, Douglas, Kittitas, Okanogan, Yakima)",
+        "zones": [
+          {
+            "rate": "Free",
+            "label": "Zone 1",
+            "maxMi": 20,
+            "miles": "0–20 mi",
+            "amount": 0,
+            "calcNote": "No travel pay",
+            "calcLabel": "Zone 1 — Free"
+          },
+          {
+            "rate": "$20/day",
+            "label": "Zone 2",
+            "maxMi": 30,
+            "miles": "21–30 mi",
+            "amount": 20,
+            "calcNote": "",
+            "calcLabel": "Zone 2"
+          },
+          {
+            "rate": "$30/day",
+            "label": "Zone 3",
+            "maxMi": 40,
+            "miles": "31–40 mi",
+            "amount": 30,
+            "calcNote": "",
+            "calcLabel": "Zone 3"
+          },
+          {
+            "rate": "$40/day",
+            "label": "Zone 4",
+            "maxMi": 50,
+            "miles": "41–50 mi",
+            "amount": 40,
+            "calcNote": "",
+            "calcLabel": "Zone 4"
+          },
+          {
+            "rate": "$50/day",
+            "label": "Zone 5",
+            "maxMi": 60,
+            "miles": "51–60 mi",
+            "amount": 50,
+            "calcNote": "",
+            "calcLabel": "Zone 5"
+          },
+          {
+            "rate": "$60/day",
+            "label": "Zone 6",
+            "maxMi": 70,
+            "miles": "61–70 mi",
+            "amount": 60,
+            "calcNote": "",
+            "calcLabel": "Zone 6"
+          },
+          {
+            "rate": "Per Diem ($150)",
+            "label": "Zone 7",
+            "maxMi": null,
+            "miles": "71+ mi",
+            "amount": 150,
+            "calcNote": "",
+            "calcLabel": "Zone 7 — Per Diem"
+          }
+        ],
         "fipsOverride": {
           "53007": 1,
           "53017": 1,
           "53037": 1,
           "53047": 1,
           "53077": 1
+        }
+      },
+      "dispatches": [
+        {
+          "lat": 47.6062,
+          "lng": -122.3321,
+          "name": "Seattle"
         },
-        "zones": [
-          {
-            "label": "Zone 1",
-            "miles": "0–20 mi",
-            "rate": "Free",
-            "maxMi": 20,
-            "amount": 0,
-            "calcLabel": "Zone 1 — Free",
-            "calcNote": "No travel pay"
-          },
-          {
-            "label": "Zone 2",
-            "miles": "21–30 mi",
-            "rate": "$20/day",
-            "maxMi": 30,
-            "amount": 20,
-            "calcLabel": "Zone 2",
-            "calcNote": ""
-          },
-          {
-            "label": "Zone 3",
-            "miles": "31–40 mi",
-            "rate": "$30/day",
-            "maxMi": 40,
-            "amount": 30,
-            "calcLabel": "Zone 3",
-            "calcNote": ""
-          },
-          {
-            "label": "Zone 4",
-            "miles": "41–50 mi",
-            "rate": "$40/day",
-            "maxMi": 50,
-            "amount": 40,
-            "calcLabel": "Zone 4",
-            "calcNote": ""
-          },
-          {
-            "label": "Zone 5",
-            "miles": "51–60 mi",
-            "rate": "$50/day",
-            "maxMi": 60,
-            "amount": 50,
-            "calcLabel": "Zone 5",
-            "calcNote": ""
-          },
-          {
-            "label": "Zone 6",
-            "miles": "61–70 mi",
-            "rate": "$60/day",
-            "maxMi": 70,
-            "amount": 60,
-            "calcLabel": "Zone 6",
-            "calcNote": ""
-          },
-          {
-            "label": "Zone 7",
-            "miles": "71+ mi",
-            "rate": "Per Diem ($150)",
-            "maxMi": null,
-            "amount": 150,
-            "calcLabel": "Zone 7 — Per Diem",
-            "calcNote": ""
-          }
-        ]
-      }
+        {
+          "lat": 47.2529,
+          "lng": -122.4443,
+          "name": "Tacoma"
+        }
+      ],
+      "mileageCalc": {
+        "freeNote": "Within 20 mi of city limits",
+        "freeLabel": "Free Zone",
+        "freeMaxMi": 20,
+        "mileageRate": 0.67,
+        "perDiemNote": "$150/day — all workers regardless of transport",
+        "mileageLabel": "Mileage Zone",
+        "mileageMaxMi": 70,
+        "perDiemLabel": "Per Diem Zone",
+        "perDiemAmount": 150,
+        "mileageMultiplier": 2,
+        "mileageNoteSuffix": "(round-trip from free zone edge)"
+      },
+      "travelZones": [
+        {
+          "note": "",
+          "rate": "Free",
+          "label": "Free Zone",
+          "miles": "0–20 mi beyond Seattle/Tacoma city limits"
+        },
+        {
+          "note": "$0.67/mi (2024) · round-trip from free zone boundary · no mileage if company vehicle",
+          "rate": "IRS rate/mi",
+          "label": "Mileage Zone",
+          "miles": "21–70 mi beyond city limits"
+        },
+        {
+          "note": "All workers regardless of transport",
+          "rate": "$150/day",
+          "label": "Per Diem Zone",
+          "miles": "71+ mi beyond city limits"
+        }
+      ]
+    },
+    "16": {
+      "id": "16",
+      "name": "Local 16",
+      "color": "#ec4899",
+      "hallCity": "San Leandro, CA",
+      "address": "",
+      "phone": "",
+      "bm": "Chris Greaney, Business Manager",
+      "cba": "CBA 8/1/2022–7/31/2025 · Rates effective 8/1/2022",
+      "jurisdiction": "Northern California (Zone 1: SF Bay Area — Alameda, Contra Costa, Marin, Napa, San Benito, San Francisco, San Mateo, Santa Clara, Solano, Sonoma; Zone 2: Northern + Central California counties including Sacramento, San Joaquin, Fresno, Humboldt, etc.) and Northern Nevada (Zone 3: Carson, Churchill, Douglas, Humboldt, Lander, Lyon, Mineral, Pershing, Storey, Washoe).",
+      "subsNote": "Daily travel/subsistence rates assigned by county (see Travel & Subsistence schedule). Counties marked 'subsistence' pay $100/day (or up to $140/day with receipts) plus $60 in/$60 out flat travel. Nevada zones measured by radius from Reno City Hall. No travel pay in company vehicle. Mileage paid at IRS rate.",
+      "center": [
+        38.8,
+        -121.8
+      ],
+      "zoom": 6,
+      "calcKind": "zones",
+      "region": "Northern CA · N. Nevada",
+      "dispatches": [
+        {
+          "lat": 37.7249,
+          "lng": -122.1561,
+          "name": "San Leandro, CA"
+        },
+        {
+          "lat": 39.5296,
+          "lng": -119.8138,
+          "name": "Reno, NV"
+        }
+      ],
+      "travelZones": [
+        {
+          "rate": "$15–$25/day",
+          "label": "Zone 1 (Bay Area)",
+          "maxMi": null,
+          "miles": "Zone 1 counties",
+          "amount": 20,
+          "calcNote": "Rate varies by county: SF/Marin/Solano $15–20, Sonoma/Napa/Sta Clara/SJ $25, county-based not mileage-based",
+          "calcLabel": "Zone 1 — Bay Area counties"
+        },
+        {
+          "rate": "$15–$45/day or Subsistence",
+          "label": "Zone 2 (NorCal interior)",
+          "maxMi": null,
+          "miles": "Zone 2 counties",
+          "amount": 25,
+          "calcNote": "Rate by county (e.g. Sacramento $15, San Joaquin $25, Tulare $45). 'Subsistence' counties pay full subsistence.",
+          "calcLabel": "Zone 2 — NorCal interior counties"
+        },
+        {
+          "rate": "$15/day",
+          "label": "Zone 3 — Reno 0–20 mi",
+          "maxMi": 20,
+          "miles": "0–20 mi from Reno City Hall",
+          "amount": 15,
+          "calcNote": "Radius from Reno City Hall",
+          "calcLabel": "Zone 3 — Reno 0–20 mi"
+        },
+        {
+          "rate": "$25/day",
+          "label": "Zone 3 — Reno 21–40 mi",
+          "maxMi": 40,
+          "miles": "21–40 mi from Reno City Hall",
+          "amount": 25,
+          "calcNote": "Radius from Reno City Hall",
+          "calcLabel": "Zone 3 — Reno 21–40 mi"
+        },
+        {
+          "rate": "$35/day",
+          "label": "Zone 3 — Reno 41–60 mi",
+          "maxMi": 60,
+          "miles": "41–60 mi from Reno City Hall",
+          "amount": 35,
+          "calcNote": "Radius from Reno City Hall",
+          "calcLabel": "Zone 3 — Reno 41–60 mi"
+        },
+        {
+          "rate": "$100–$140/day + $60 in/$60 out",
+          "label": "Subsistence Area",
+          "maxMi": null,
+          "miles": "60+ mi from Reno or 'subsistence' counties",
+          "amount": 100,
+          "calcNote": "$100/day no receipts, up to $140/day with receipts. Plus $60 each way travel in/out (one time per project).",
+          "calcLabel": "Subsistence"
+        }
+      ]
+    },
+    "28": {
+      "id": "28",
+      "name": "Local 28",
+      "color": "#8b5cf6",
+      "hallCity": "Arvada, CO",
+      "address": "",
+      "phone": "",
+      "bm": "",
+      "cba": "CBA 1/1/2024–6/30/2026 · Rates effective 1/1/2024",
+      "jurisdiction": "Colorado statewide (64 counties: Adams, Alamosa, Arapahoe, Baca, Bent, Boulder, Broomfield, Chaffee, Cheyenne, Clear Creek, Crowley, Custer, Delta, Denver, Dolores, Douglas, Eagle, Elbert, El Paso, Fremont, Garfield, Gilpin, Grand, Gunnison, Hinsdale, Huerfano, Jackson, Jefferson, Kit Carson, Kiowa, Lake, Larimer, Las Animas, Lincoln, Logan, Mesa, Mineral, Moffat, Montrose, Morgan, Otero, Ouray, Park, Phillips, Pitkin, Prowers, Pueblo, Rio Blanco, Rio Grande, Routt, Saguache, San Juan, San Miguel, Sedgwick, Summit, Teller, Washington, Weld, Yuma) and southeast Wyoming (Albany, Big Horn, Campbell, Carbon, Converse, Crook, Goshen, Johnson, Laramie, Natrona, Niobrara, Platte, Sheridan, Washakie, Weston).",
+      "subsNote": "Zone pay measured by road miles from City Hall of City & County of Denver. 0–40 mi free; 40.1–80 mi = $5/hr (Zone 1); 80+ mi = $10/hr (Zone 2). Beyond zone 2 = Board & Room (lodging/board supplied or substituted). On Board & Room jobs: 5-mi free zone from nearest 'liveable town', then IRS mileage to job. Travel allowance paid one trip in/out at start/end of job from Denver City & County Building.",
+      "center": [
+        39.5,
+        -105.7
+      ],
+      "zoom": 7,
+      "calcKind": "zones",
+      "region": "Colorado · SE Wyoming",
+      "dispatches": [
+        {
+          "lat": 39.8028,
+          "lng": -105.0875,
+          "name": "Arvada, CO"
+        },
+        {
+          "lat": 39.7392,
+          "lng": -104.9903,
+          "name": "Denver, CO"
+        }
+      ],
+      "travelZones": [
+        {
+          "rate": "Free",
+          "label": "Free Zone",
+          "maxMi": 40,
+          "miles": "0–40 mi from Denver City Hall",
+          "amount": 0,
+          "calcNote": "No travel pay",
+          "calcLabel": "Free Zone — 0–40 mi"
+        },
+        {
+          "rate": "$5/hr ($40/day)",
+          "label": "Zone 1",
+          "maxMi": 80,
+          "miles": "40.1–80 mi",
+          "amount": 40,
+          "calcNote": "Hourly zone pay, ~$40/day at 8 hours",
+          "calcLabel": "Zone 1 — $5/hr"
+        },
+        {
+          "rate": "$10/hr ($80/day)",
+          "label": "Zone 2",
+          "maxMi": null,
+          "miles": "80+ mi",
+          "amount": 80,
+          "calcNote": "Hourly zone pay, ~$80/day at 8 hours",
+          "calcLabel": "Zone 2 — $10/hr"
+        },
+        {
+          "rate": "Board & Room + IRS mileage",
+          "label": "Board & Room Zone",
+          "maxMi": null,
+          "miles": "Beyond Zone 2 (subsistence)",
+          "amount": 0,
+          "calcNote": "Lodging/board provided or paid; IRS mileage from nearest liveable town (5-mi free zone)",
+          "calcLabel": "Board & Room — beyond 80 mi"
+        }
+      ]
     },
     "36": {
+      "id": "36",
       "name": "Local 36",
       "color": "#f5a623",
       "hallCity": "Clackamas, OR",
@@ -153,100 +312,295 @@
         -121.5
       ],
       "zoom": 6,
+      "calcKind": "zones_cv",
+      "region": "Oregon · SW Washington",
       "dispatches": [
         {
-          "name": "Portland, OR",
           "lat": 45.5051,
-          "lng": -122.675
+          "lng": -122.675,
+          "name": "Portland, OR"
         },
         {
-          "name": "Medford, OR",
           "lat": 42.3265,
-          "lng": -122.8756
+          "lng": -122.8756,
+          "name": "Medford, OR"
         },
         {
-          "name": "Eugene, OR",
           "lat": 44.0521,
-          "lng": -123.0868
+          "lng": -123.0868,
+          "name": "Eugene, OR"
         },
         {
-          "name": "Bend, OR",
           "lat": 44.0582,
-          "lng": -121.3153
+          "lng": -121.3153,
+          "name": "Bend, OR"
         },
         {
-          "name": "Hermiston, OR",
           "lat": 45.8401,
-          "lng": -119.2895
+          "lng": -119.2895,
+          "name": "Hermiston, OR"
         }
       ],
-      "calcKind": "zones_cv",
       "travelZones": [
         {
-          "label": "Zone 1",
-          "miles": "0–30 mi",
           "rate": "Free",
-          "cvRate": "Free",
+          "label": "Zone 1",
           "maxMi": 30,
+          "miles": "0–30 mi",
           "amount": 0,
+          "cvRate": "Free",
+          "calcNote": "No travel pay",
           "cvAmount": 0,
           "calcLabel": "Zone 1 — Free",
-          "calcNote": "No travel pay",
           "cvCalcNote": "No travel pay"
         },
         {
-          "label": "Zone 2",
-          "miles": "31–50 mi",
           "rate": "$30/day",
-          "cvRate": "$19/day",
+          "label": "Zone 2",
           "maxMi": 50,
+          "miles": "31–50 mi",
           "amount": 30,
+          "cvRate": "$19/day",
+          "calcNote": "",
           "cvAmount": 19,
           "calcLabel": "Zone 2",
-          "calcNote": "",
           "cvCalcNote": "Co. vehicle rate (verify current)"
         },
         {
-          "label": "Zone 3",
-          "miles": "51–70 mi",
           "rate": "$65/day",
-          "cvRate": "$29/day",
+          "label": "Zone 3",
           "maxMi": 70,
+          "miles": "51–70 mi",
           "amount": 65,
+          "cvRate": "$29/day",
+          "calcNote": "",
           "cvAmount": 29,
           "calcLabel": "Zone 3",
-          "calcNote": "",
           "cvCalcNote": "Co. vehicle rate (verify current)"
         },
         {
-          "label": "Zone 4",
-          "miles": "71–100 mi",
           "rate": "$85/day",
-          "cvRate": "$43/day",
+          "label": "Zone 4",
           "maxMi": 100,
+          "miles": "71–100 mi",
           "amount": 85,
+          "cvRate": "$43/day",
+          "calcNote": "",
           "cvAmount": 43,
           "calcLabel": "Zone 4",
-          "calcNote": "",
           "cvCalcNote": "Co. vehicle rate (verify current)"
         },
         {
-          "label": "Zone 5",
-          "miles": "100+ mi",
           "rate": "$160/day",
-          "cvRate": "Zone 4 rate if driven / Zone 5 if stay",
+          "label": "Zone 5",
           "maxMi": null,
+          "miles": "100+ mi",
           "amount": 160,
+          "cvRate": "Zone 4 rate if driven / Zone 5 if stay",
+          "calcNote": "$160/day stay overnight — or $90/day drive-only",
           "cvAmount": 135,
           "altAmount": 90,
-          "cvAltAmount": 75,
           "calcLabel": "Zone 5",
-          "calcNote": "$160/day stay overnight — or $90/day drive-only",
-          "cvCalcNote": "$135/day stay overnight — or $75/day if driven daily"
+          "cvCalcNote": "$135/day stay overnight — or $75/day if driven daily",
+          "cvAltAmount": 75
+        }
+      ]
+    },
+    "69": {
+      "id": "69",
+      "name": "Local 69",
+      "color": "#06b6d4",
+      "hallCity": "Salt Lake City, UT",
+      "address": "",
+      "phone": "",
+      "bm": "",
+      "cba": "CBA 2/1/2025–1/31/2028 · Rates effective 2/1/2025",
+      "jurisdiction": "Utah statewide (all 29 counties); Nevada: White Pine, Eureka, Elko; Wyoming: Sweetwater, Uinta, Lincoln, Sublette, Teton, Fremont, Park, Hot Springs + Yellowstone NP; Idaho: Washington, Gem, Payette, Canyon, Ada, Boise, Elmore, Owyhee, Custer, Camas, Blaine, Butte, Clark, Jefferson, Twin Falls, Cassia, Power, Bannock, Caribou, Oneida, Franklin, Bear Lake, Adams, Valley, Lemhi, Gooding, Lincoln, Jerome, Minidoka, Bingham, Fremont, Madison, Teton, Bonneville.",
+      "subsNote": "Salt Lake Valley Zone measured from Salt Lake County Building. Resident employees outside SL Valley use city hall of declared residence (Summit County and remainder of Local 69 territory). Two separate zone schedules. No travel pay in company vehicle. Subsistence rises annually: $140 (2025), $150 (2026), $160 (2027).",
+      "center": [
+        39.7,
+        -111.7
+      ],
+      "zoom": 7,
+      "calcKind": "zones",
+      "region": "Utah · parts of NV/WY/ID",
+      "dispatches": [
+        {
+          "lat": 40.7608,
+          "lng": -111.891,
+          "name": "Salt Lake City, UT"
+        }
+      ],
+      "travelZones": [
+        {
+          "rate": "Free",
+          "label": "Free Zone (SL Valley)",
+          "maxMi": 30,
+          "miles": "0–30 mi from Salt Lake County Building",
+          "amount": 0,
+          "calcNote": "Salt Lake Valley Zone",
+          "calcLabel": "Free Zone — 0–30 mi"
+        },
+        {
+          "rate": "$35/day",
+          "label": "Zone 2 (SL Valley)",
+          "maxMi": 40,
+          "miles": "30.1–40 mi",
+          "amount": 35,
+          "calcNote": "",
+          "calcLabel": "SL Valley 30–40 mi"
+        },
+        {
+          "rate": "$45/day",
+          "label": "Zone 3 (SL Valley)",
+          "maxMi": 50,
+          "miles": "40.1–50 mi",
+          "amount": 45,
+          "calcNote": "",
+          "calcLabel": "SL Valley 40–50 mi"
+        },
+        {
+          "rate": "$55/day",
+          "label": "Zone 4 (SL Valley)",
+          "maxMi": 80,
+          "miles": "50.1–80 mi",
+          "amount": 55,
+          "calcNote": "",
+          "calcLabel": "SL Valley 50–80 mi"
+        },
+        {
+          "rate": "$140/day (2025); $150 (2026); $160 (2027)",
+          "label": "Subsistence Zone",
+          "maxMi": null,
+          "miles": "80+ mi",
+          "amount": 140,
+          "calcNote": "Lodging/board may substitute. Rate escalates: $150 on 2/1/2026, $160 on 2/1/2027.",
+          "calcLabel": "Subsistence — 80+ mi"
+        }
+      ]
+    },
+    "73": {
+      "id": "73",
+      "name": "Local 73",
+      "color": "#84cc16",
+      "hallCity": "Phoenix, AZ",
+      "address": "",
+      "phone": "",
+      "bm": "Richard Chamberlain, Business Manager",
+      "cba": "CBA 8/1/2023–7/31/2026 · Rates effective 8/1/2023",
+      "jurisdiction": "Arizona statewide (entire State of Arizona — Local 73's chartered territory).",
+      "subsNote": "Zones drawn as circles from City Hall of Phoenix and City Hall of Tucson (employee uses nearest dispatch point). Zone 1: 0–45 mi free. Zone 2: 45–65 mi $40/day. Zone 3: 65+ mi $95/day subsistence + IRS mileage (one way per project) from dispatch city hall. Davis-Bacon projects pay half subsistence (Zones 2 & 3) unless prevailing wage equals commercial/industrial rate.",
+      "center": [
+        34.2,
+        -111.8
+      ],
+      "zoom": 7,
+      "calcKind": "zones",
+      "region": "Arizona",
+      "dispatches": [
+        {
+          "lat": 33.4484,
+          "lng": -112.074,
+          "name": "Phoenix, AZ"
+        },
+        {
+          "lat": 32.2226,
+          "lng": -110.9747,
+          "name": "Tucson, AZ"
+        }
+      ],
+      "travelZones": [
+        {
+          "rate": "Free",
+          "label": "Zone 1",
+          "maxMi": 45,
+          "miles": "0–45 mi from Phoenix/Tucson City Hall",
+          "amount": 0,
+          "calcNote": "No travel pay",
+          "calcLabel": "Zone 1 — Free"
+        },
+        {
+          "rate": "$40/day",
+          "label": "Zone 2",
+          "maxMi": 65,
+          "miles": "45–65 mi",
+          "amount": 40,
+          "calcNote": "Includes Globe, Casa Grande, Lewis Prison",
+          "calcLabel": "Zone 2"
+        },
+        {
+          "rate": "$95/day + mileage",
+          "label": "Zone 3",
+          "maxMi": null,
+          "miles": "66+ mi",
+          "amount": 95,
+          "calcNote": "$95/day minimum + IRS mileage (one way per project) from dispatch City Hall. Includes San Manuel and Palo Verde Nuclear Plant.",
+          "calcLabel": "Zone 3 — Subsistence"
+        }
+      ]
+    },
+    "76": {
+      "id": "76",
+      "name": "Local 76",
+      "color": "#f59e0b",
+      "hallCity": "Albuquerque, NM",
+      "address": "422 Adams Street SE, Albuquerque, NM 87108",
+      "phone": "(505) 266-0212",
+      "bm": "",
+      "cba": "CBA 1/1/2021–12/31/2025 · Rates effective 1/1/2021",
+      "jurisdiction": "New Mexico (Bernalillo, Catron, Chaves, Cibola, Colfax, De Baca, Doña Ana, Eddy, Grant, Guadalupe, Hidalgo, Lincoln, Luna, McKinley, Mora, Otero, Rio Arriba, Sandoval, San Juan, San Miguel, Santa Fe, Sierra, Socorro, Taos, Torrance, Valencia, Los Alamos, Union, Harding, Quay, Curry, Roosevelt, Lea); West Texas (Brewster, Culberson, El Paso, Hudspeth, Jeff Davis, Presidio); SW Colorado (Archuleta, Costilla, Conejos, La Plata, Montezuma).",
+      "subsNote": "Zones drawn as circles from City Hall of Albuquerque (400 Marquette Ave NW) and City Hall of El Paso (300 N Campbell St). Employee uses nearest dispatch. Zone 1: 0–66 mi free. Zone 2: Los Alamos County only — $40/day if no company vehicle. Zone 3: 66+ mi $85/day + IRS mileage (one way per project). Show-up time paid with applicable zone allowance.",
+      "center": [
+        33.8,
+        -106.5
+      ],
+      "zoom": 7,
+      "calcKind": "zones",
+      "region": "New Mexico · W Texas · SW CO",
+      "dispatches": [
+        {
+          "lat": 35.0844,
+          "lng": -106.6504,
+          "name": "Albuquerque, NM"
+        },
+        {
+          "lat": 31.7619,
+          "lng": -106.485,
+          "name": "El Paso, TX"
+        }
+      ],
+      "travelZones": [
+        {
+          "rate": "Free",
+          "label": "Zone 1",
+          "maxMi": 66,
+          "miles": "0–66 mi from Albuquerque/El Paso City Hall",
+          "amount": 0,
+          "calcNote": "No travel pay",
+          "calcLabel": "Zone 1 — Free"
+        },
+        {
+          "rate": "$40/day",
+          "label": "Zone 2 (Los Alamos)",
+          "maxMi": null,
+          "miles": "Los Alamos County only",
+          "amount": 40,
+          "calcNote": "$40/day if not furnished company vehicle",
+          "calcLabel": "Zone 2 — Los Alamos County"
+        },
+        {
+          "rate": "$85/day + mileage",
+          "label": "Zone 3",
+          "maxMi": null,
+          "miles": "66+ mi",
+          "amount": 85,
+          "calcNote": "$85/day minimum + IRS mileage (one way per project) from dispatch City Hall",
+          "calcLabel": "Zone 3 — Subsistence"
         }
       ]
     },
     "82": {
+      "id": "82",
       "name": "Local 82",
       "color": "#4a9eff",
       "hallCity": "Spokane, WA",
@@ -258,97 +612,327 @@
       "subsNote": "Zones measured from employee’s declared residence city hall. Coeur d’Alene, ID is free zone for Spokane residents. Mileage: $0.66/mi (IRS rate), max $400 beginning/end of job.",
       "center": [
         47,
-        -112
+        -110.5
       ],
-      "zoom": 5,
+      "zoom": 6,
+      "calcKind": "zones",
+      "region": "E. Washington · N. Idaho · Montana",
       "dispatches": [
         {
-          "name": "Spokane, WA",
           "lat": 47.6588,
-          "lng": -117.426
+          "lng": -117.426,
+          "name": "Spokane, WA"
         },
         {
-          "name": "Pasco, WA",
-          "lat": 46.240021,
-          "lng": -119.080706
+          "lat": 46.2396,
+          "lng": -119.1006,
+          "name": "Pasco, WA"
         }
       ],
-      "calcKind": "zones",
       "travelZones": [
         {
-          "label": "Zone 1–2",
-          "miles": "0–30 mi from dispatch",
-          "rate": "Free",
           "note": "",
+          "rate": "Free",
+          "label": "Zone 1–2",
           "maxMi": 30,
+          "miles": "0–30 mi from dispatch",
           "amount": 0,
-          "calcLabel": "Zone 1–2 — Free",
-          "calcNote": "No travel pay"
+          "calcNote": "No travel pay",
+          "calcLabel": "Zone 1–2 — Free"
         },
         {
-          "label": "Zone 3",
-          "miles": "30–40 mi",
-          "rate": "$30/day",
           "note": "$3.75/hr equiv.",
+          "rate": "$30/day",
+          "label": "Zone 3",
           "maxMi": 40,
+          "miles": "30–40 mi",
           "amount": 30,
-          "calcLabel": "Zone 3",
-          "calcNote": ""
+          "calcNote": "",
+          "calcLabel": "Zone 3"
         },
         {
-          "label": "Zone 4",
-          "miles": "40–50 mi",
-          "rate": "$40/day",
           "note": "$5.00/hr equiv.",
+          "rate": "$40/day",
+          "label": "Zone 4",
           "maxMi": 50,
+          "miles": "40–50 mi",
           "amount": 40,
-          "calcLabel": "Zone 4",
-          "calcNote": ""
+          "calcNote": "",
+          "calcLabel": "Zone 4"
         },
         {
-          "label": "Zone 5",
-          "miles": "50–60 mi",
-          "rate": "$55/day",
           "note": "$6.88/hr equiv.",
+          "rate": "$55/day",
+          "label": "Zone 5",
           "maxMi": 60,
+          "miles": "50–60 mi",
           "amount": 55,
-          "calcLabel": "Zone 5",
-          "calcNote": ""
+          "calcNote": "",
+          "calcLabel": "Zone 5"
         },
         {
-          "label": "Zone 6",
-          "miles": "60–70 mi",
-          "rate": "$65/day",
           "note": "$8.13/hr equiv.",
+          "rate": "$65/day",
+          "label": "Zone 6",
           "maxMi": 70,
+          "miles": "60–70 mi",
           "amount": 65,
-          "calcLabel": "Zone 6",
-          "calcNote": ""
+          "calcNote": "",
+          "calcLabel": "Zone 6"
         },
         {
-          "label": "Zone 6+",
-          "miles": "70+ mi",
-          "rate": "$140/day",
           "note": "Subsistence zone · incl. $35/day meals",
+          "rate": "$140/day",
+          "label": "Zone 6+",
           "maxMi": null,
+          "miles": "70+ mi",
           "amount": 140,
-          "calcLabel": "Zone 6+ — Subsistence",
-          "calcNote": "Includes $35/day meals"
+          "calcNote": "Includes $35/day meals",
+          "calcLabel": "Zone 6+ — Subsistence"
+        }
+      ]
+    },
+    "135": {
+      "id": "135",
+      "name": "Local 135",
+      "color": "#ef4444",
+      "hallCity": "Las Vegas, NV",
+      "address": "",
+      "phone": "",
+      "bm": "",
+      "cba": "CBA 7/1/2024–6/30/2028 · Rates effective 7/1/2024",
+      "jurisdiction": "Southern Nevada — Clark, Lincoln, Nye, and Esmeralda counties.",
+      "subsNote": "Zones measured by radius from Clark County Courthouse via closest improved road (mutually agreed map). Free Zone: 0–19 mi (subsistence may be waived in Boulder City, Henderson, Las Vegas, North Las Vegas). Zone 4 (150+ mi) zone pay paid for 7 days if worked Fri/Mon before and after. Mileage paid at IRS rate (currently $0.625/mi) one way per project. 10-mi free leg from accommodations.",
+      "center": [
+        37,
+        -115.7
+      ],
+      "zoom": 7,
+      "calcKind": "zones",
+      "region": "Southern Nevada",
+      "dispatches": [
+        {
+          "lat": 36.1716,
+          "lng": -115.1391,
+          "name": "Las Vegas, NV"
+        }
+      ],
+      "travelZones": [
+        {
+          "rate": "Free",
+          "label": "Free Zone",
+          "maxMi": 19,
+          "miles": "0–19 mi from Clark County Courthouse",
+          "amount": 0,
+          "calcNote": "May be waived in Boulder City, Henderson, Las Vegas, North Las Vegas",
+          "calcLabel": "Free Zone — 0–19 mi"
+        },
+        {
+          "rate": "$4/hr ($32/day)",
+          "label": "Zone 1",
+          "maxMi": 45,
+          "miles": "20–45 mi",
+          "amount": 32,
+          "calcNote": "Hourly zone pay, ~$32/day at 8 hours",
+          "calcLabel": "Zone 1 — $4/hr"
+        },
+        {
+          "rate": "$5/hr ($40/day)",
+          "label": "Zone 2",
+          "maxMi": 75,
+          "miles": "46–75 mi",
+          "amount": 40,
+          "calcNote": "Hourly zone pay, ~$40/day at 8 hours",
+          "calcLabel": "Zone 2 — $5/hr"
+        },
+        {
+          "rate": "$7/hr ($56/day)",
+          "label": "Zone 3",
+          "maxMi": 150,
+          "miles": "76–150 mi",
+          "amount": 56,
+          "calcNote": "Hourly zone pay, ~$56/day at 8 hours",
+          "calcLabel": "Zone 3 — $7/hr"
+        },
+        {
+          "rate": "$8/hr ($64/day)",
+          "label": "Zone 4",
+          "maxMi": null,
+          "miles": "150+ mi",
+          "amount": 64,
+          "calcNote": "Hourly zone pay for 7 days (must work Fri prior + Mon after weekend). Overnight lodging reimbursed.",
+          "calcLabel": "Zone 4 — $8/hr"
         }
       ]
     }
   },
   "fipsToLocal": {
+    "04001": 73,
+    "04003": 73,
+    "04005": 73,
+    "04007": 73,
+    "04009": 73,
+    "04011": 73,
+    "04012": 73,
+    "04013": 73,
+    "04015": 73,
+    "04017": 73,
+    "04019": 73,
+    "04021": 73,
+    "04023": 73,
+    "04025": 73,
+    "04027": 73,
+    "06001": 16,
+    "06003": 16,
+    "06005": 16,
+    "06007": 16,
+    "06009": 16,
+    "06011": 16,
+    "06013": 16,
+    "06015": 16,
+    "06017": 16,
+    "06021": 16,
+    "06023": 16,
+    "06033": 16,
+    "06035": 16,
+    "06039": 16,
+    "06041": 16,
+    "06043": 16,
+    "06045": 16,
+    "06047": 16,
+    "06049": 16,
+    "06053": 16,
+    "06055": 16,
+    "06057": 16,
+    "06061": 16,
+    "06063": 16,
+    "06067": 16,
+    "06069": 16,
+    "06075": 16,
+    "06077": 16,
+    "06081": 16,
+    "06085": 16,
+    "06087": 16,
+    "06089": 16,
+    "06091": 16,
+    "06093": 16,
+    "06095": 16,
+    "06097": 16,
+    "06099": 16,
+    "06101": 16,
+    "06103": 16,
+    "06105": 16,
+    "06109": 16,
+    "06113": 16,
+    "06115": 16,
+    "08001": 28,
+    "08003": 28,
+    "08005": 28,
+    "08007": 76,
+    "08009": 28,
+    "08011": 28,
+    "08013": 28,
+    "08014": 28,
+    "08015": 28,
+    "08017": 28,
+    "08019": 28,
+    "08021": 76,
+    "08023": 76,
+    "08025": 28,
+    "08027": 28,
+    "08029": 28,
+    "08031": 28,
+    "08033": 28,
+    "08035": 28,
+    "08037": 28,
+    "08039": 28,
+    "08041": 28,
+    "08043": 28,
+    "08045": 28,
+    "08047": 28,
+    "08049": 28,
+    "08051": 28,
+    "08053": 28,
+    "08055": 28,
+    "08057": 28,
+    "08059": 28,
+    "08061": 28,
+    "08063": 28,
+    "08065": 28,
+    "08067": 76,
+    "08069": 28,
+    "08071": 28,
+    "08073": 28,
+    "08075": 28,
+    "08077": 28,
+    "08079": 28,
+    "08081": 28,
+    "08083": 76,
+    "08085": 28,
+    "08087": 28,
+    "08089": 28,
+    "08091": 28,
+    "08093": 28,
+    "08095": 28,
+    "08097": 28,
+    "08099": 28,
+    "08101": 28,
+    "08103": 28,
+    "08105": 28,
+    "08107": 28,
+    "08109": 28,
+    "08111": 28,
+    "08113": 28,
+    "08115": 28,
+    "08117": 28,
+    "08119": 28,
+    "08121": 28,
+    "08123": 28,
+    "08125": 28,
+    "16001": 69,
+    "16003": 69,
+    "16005": 69,
+    "16007": 69,
     "16009": 82,
+    "16011": 69,
+    "16013": 69,
+    "16015": 69,
     "16017": 82,
+    "16019": 69,
     "16021": 82,
+    "16023": 69,
+    "16025": 69,
+    "16027": 69,
+    "16029": 69,
+    "16031": 69,
+    "16033": 69,
     "16035": 82,
+    "16037": 69,
+    "16039": 69,
+    "16041": 69,
+    "16043": 69,
+    "16045": 69,
+    "16047": 69,
     "16049": 82,
+    "16051": 69,
+    "16053": 69,
     "16055": 82,
     "16057": 82,
+    "16059": 69,
     "16061": 82,
+    "16063": 69,
+    "16065": 69,
+    "16067": 69,
     "16069": 82,
+    "16071": 69,
+    "16073": 69,
+    "16075": 69,
+    "16077": 69,
     "16079": 82,
+    "16081": 69,
+    "16083": 69,
+    "16085": 69,
+    "16087": 69,
     "30001": 82,
     "30003": 82,
     "30005": 82,
@@ -405,6 +989,56 @@
     "30107": 82,
     "30109": 82,
     "30111": 82,
+    "32001": 16,
+    "32003": 135,
+    "32005": 16,
+    "32007": 69,
+    "32009": 135,
+    "32011": 69,
+    "32013": 16,
+    "32015": 16,
+    "32017": 135,
+    "32019": 16,
+    "32021": 16,
+    "32023": 135,
+    "32027": 16,
+    "32029": 16,
+    "32031": 16,
+    "32033": 69,
+    "32510": 16,
+    "35001": 76,
+    "35003": 76,
+    "35005": 76,
+    "35006": 76,
+    "35007": 76,
+    "35009": 76,
+    "35011": 76,
+    "35013": 76,
+    "35015": 76,
+    "35017": 76,
+    "35019": 76,
+    "35021": 76,
+    "35023": 76,
+    "35025": 76,
+    "35027": 76,
+    "35028": 76,
+    "35029": 76,
+    "35031": 76,
+    "35033": 76,
+    "35035": 76,
+    "35037": 76,
+    "35039": 76,
+    "35041": 76,
+    "35043": 76,
+    "35045": 76,
+    "35047": 76,
+    "35049": 76,
+    "35051": 76,
+    "35053": 76,
+    "35055": 76,
+    "35057": 76,
+    "35059": 76,
+    "35061": 76,
     "41001": 36,
     "41003": 36,
     "41005": 36,
@@ -441,6 +1075,41 @@
     "41067": 36,
     "41069": 36,
     "41071": 36,
+    "48043": 76,
+    "48109": 76,
+    "48141": 76,
+    "48229": 76,
+    "48243": 76,
+    "48377": 76,
+    "49001": 69,
+    "49003": 69,
+    "49005": 69,
+    "49007": 69,
+    "49009": 69,
+    "49011": 69,
+    "49013": 69,
+    "49015": 69,
+    "49017": 69,
+    "49019": 69,
+    "49021": 69,
+    "49023": 69,
+    "49025": 69,
+    "49027": 69,
+    "49029": 69,
+    "49031": 69,
+    "49033": 69,
+    "49035": 69,
+    "49037": 69,
+    "49039": 69,
+    "49041": 69,
+    "49043": 69,
+    "49045": 69,
+    "49047": 69,
+    "49049": 69,
+    "49051": 69,
+    "49053": 69,
+    "49055": 69,
+    "49057": 69,
     "53001": 82,
     "53003": 82,
     "53005": 82,
@@ -479,57 +1148,51 @@
     "53071": 82,
     "53073": 7,
     "53075": 82,
-    "53077": 7
+    "53077": 7,
+    "56001": 28,
+    "56003": 28,
+    "56005": 28,
+    "56007": 28,
+    "56009": 28,
+    "56011": 28,
+    "56013": 69,
+    "56015": 28,
+    "56017": 69,
+    "56019": 28,
+    "56021": 28,
+    "56023": 69,
+    "56025": 28,
+    "56027": 28,
+    "56029": 69,
+    "56031": 28,
+    "56033": 28,
+    "56035": 69,
+    "56037": 69,
+    "56039": 69,
+    "56041": 69,
+    "56043": 28,
+    "56045": 28
   },
   "stateAbbr": {
+    "04": "AZ",
+    "06": "CA",
+    "08": "CO",
     "16": "ID",
     "30": "MT",
     "32": "NV",
+    "35": "NM",
     "41": "OR",
+    "48": "TX",
+    "49": "UT",
     "53": "WA",
     "56": "WY"
   },
   "hanford": {
-    "areas": {
-      "100": {
-        "name": "100 Area",
-        "rate": 47,
-        "color": "#ef4444",
-        "desc": "Reactor row along Columbia River"
-      },
-      "300": {
-        "name": "300 Area",
-        "rate": 37,
-        "color": "#8b5cf6",
-        "desc": "Fuel fabrication & research · SE corner near Richland"
-      },
-      "400": {
-        "name": "400 Area",
-        "rate": 37,
-        "color": "#6366f1",
-        "desc": "Columbia Generating Station & FFTF"
-      },
-      "200E": {
-        "name": "200 East",
-        "rate": 44,
-        "color": "#ec4899",
-        "desc": "Central Plateau East · PUREX, tank farms"
-      },
-      "200W": {
-        "name": "200 West",
-        "rate": 45.5,
-        "color": "#f43f5e",
-        "desc": "Central Plateau West · T/U Plants, REDOX"
-      }
-    },
     "geo": {
       "type": "FeatureCollection",
       "features": [
         {
           "type": "Feature",
-          "properties": {
-            "id": "300"
-          },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
@@ -556,13 +1219,13 @@
                 ]
               ]
             ]
+          },
+          "properties": {
+            "id": "300"
           }
         },
         {
           "type": "Feature",
-          "properties": {
-            "id": "400"
-          },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
@@ -589,13 +1252,13 @@
                 ]
               ]
             ]
+          },
+          "properties": {
+            "id": "400"
           }
         },
         {
           "type": "Feature",
-          "properties": {
-            "id": "200E"
-          },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
@@ -622,13 +1285,13 @@
                 ]
               ]
             ]
+          },
+          "properties": {
+            "id": "200E"
           }
         },
         {
           "type": "Feature",
-          "properties": {
-            "id": "200W"
-          },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
@@ -655,13 +1318,13 @@
                 ]
               ]
             ]
+          },
+          "properties": {
+            "id": "200W"
           }
         },
         {
           "type": "Feature",
-          "properties": {
-            "id": "100"
-          },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
@@ -700,9 +1363,44 @@
                 ]
               ]
             ]
+          },
+          "properties": {
+            "id": "100"
           }
         }
       ]
+    },
+    "areas": {
+      "100": {
+        "desc": "Reactor row along Columbia River",
+        "name": "100 Area",
+        "rate": 47,
+        "color": "#ef4444"
+      },
+      "300": {
+        "desc": "Fuel fabrication & research · SE corner near Richland",
+        "name": "300 Area",
+        "rate": 37,
+        "color": "#8b5cf6"
+      },
+      "400": {
+        "desc": "Columbia Generating Station & FFTF",
+        "name": "400 Area",
+        "rate": 37,
+        "color": "#6366f1"
+      },
+      "200E": {
+        "desc": "Central Plateau East · PUREX, tank farms",
+        "name": "200 East",
+        "rate": 44,
+        "color": "#ec4899"
+      },
+      "200W": {
+        "desc": "Central Plateau West · T/U Plants, REDOX",
+        "name": "200 West",
+        "rate": 45.5,
+        "color": "#f43f5e"
+      }
     },
     "labels": {
       "100": [
@@ -726,5 +1424,115 @@
         -119.597
       ]
     }
-  }
+  },
+  "irexBranches": [
+    {
+      "id": 1,
+      "lat": 45.801884,
+      "lng": -108.449305,
+      "zip": "59101",
+      "city": "Billings",
+      "name": "Billings",
+      "phone": "406-409-3352",
+      "state": "MT",
+      "active": true,
+      "address": "131 Brickyard Lane"
+    },
+    {
+      "id": 2,
+      "lat": 43.613474,
+      "lng": -116.56564,
+      "zip": "83687",
+      "city": "Nampa",
+      "name": "Boise",
+      "phone": "720-306-9666",
+      "state": "ID",
+      "active": true,
+      "address": "8625 E Cash Lane Suite A"
+    },
+    {
+      "id": 3,
+      "lat": 40.827923,
+      "lng": -115.767808,
+      "zip": "89801",
+      "city": "Elko",
+      "name": "Elko",
+      "phone": "775-340-8368",
+      "state": "NV",
+      "active": true,
+      "address": "261 W Commercial Street"
+    },
+    {
+      "id": 4,
+      "lat": 33.94939,
+      "lng": -118.078322,
+      "zip": "90670",
+      "city": "Santa Fe Springs",
+      "name": "Los Angeles",
+      "phone": "562-422-7370",
+      "state": "CA",
+      "active": true,
+      "address": "11807 Smith Avenue"
+    },
+    {
+      "id": 5,
+      "lat": 46.240021,
+      "lng": -119.080706,
+      "zip": "99301",
+      "city": "Pasco",
+      "name": "Pasco",
+      "phone": "509-870-4880",
+      "state": "WA",
+      "active": true,
+      "address": "702 N California Avenue"
+    },
+    {
+      "id": 6,
+      "lat": 33.429083,
+      "lng": -111.896569,
+      "zip": "85281",
+      "city": "Tempe",
+      "name": "Phoenix",
+      "phone": "480-921-4116",
+      "state": "AZ",
+      "active": true,
+      "address": "101 South Rockford Drive"
+    },
+    {
+      "id": 7,
+      "lat": 45.438686,
+      "lng": -122.619297,
+      "zip": "97222",
+      "city": "Milwaukie",
+      "name": "Portland",
+      "phone": "971-231-5758",
+      "state": "OR",
+      "active": true,
+      "address": "4252 SE International Way Suite H"
+    },
+    {
+      "id": 8,
+      "lat": 40.853845,
+      "lng": -111.91627,
+      "zip": "84054",
+      "city": "North Salt Lake City",
+      "name": "Salt Lake City",
+      "phone": "801-834-5918",
+      "state": "UT",
+      "active": true,
+      "address": "645 N Taylor Way Suite 400"
+    },
+    {
+      "id": 9,
+      "lat": 47.437216,
+      "lng": -122.225009,
+      "zip": "98032",
+      "city": "Kent",
+      "name": "Seattle",
+      "phone": "425-207-3292",
+      "state": "WA",
+      "active": true,
+      "address": "18401 E Valley Hwy"
+    }
+  ]
 }
